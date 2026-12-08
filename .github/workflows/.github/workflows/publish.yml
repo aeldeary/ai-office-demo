@@ -1,0 +1,24 @@
+name: publish-demo
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack the built demo into the gh-pages branch (only built files, no source)
+        run: |
+          set -euo pipefail
+          for n in 00 01 02 03; do cat $(find . -name "demo.b64.part$n" -not -path "./.git/*"); done | base64 -d > /tmp/demo.tgz
+          mkdir /tmp/site && tar xzf /tmp/demo.tgz -C /tmp/site
+          cd /tmp/site
+          git init -q -b gh-pages
+          git config user.name aeldeary
+          git config user.email "aeldeary@users.noreply.github.com"
+          git add -A
+          git commit -qm "Demo build"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
