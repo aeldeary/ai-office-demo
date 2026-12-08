@@ -22,3 +22,5 @@ jobs:
           git add -A
           git commit -qm "Demo build"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
+
+# republish: phone layout build
