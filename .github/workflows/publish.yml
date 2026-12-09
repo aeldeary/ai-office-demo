@@ -23,4 +23,4 @@ jobs:
           git commit -qm "Demo build"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
 
-# republish: phase 11 live mode
+# republish: phase 11 live mode, relative asset base fix
